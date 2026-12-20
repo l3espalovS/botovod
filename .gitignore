@@ -1,0 +1,8 @@
+state.json
+bot_state.json
+chat_sessions.json
+course_sessions.json
+*.pid
+*.log
+__pycache__/
+.thumbnails/
