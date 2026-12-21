@@ -2,7 +2,7 @@
 # eof8.sh -- урок 12: статистика по пользователям (кто, когда, сколько)
 # Ритуал: перед запуском -- sh codeshot.sh "перед-уроком-12"
 set -e
-COURSE=/storage/emulated/0/DCIM/max_bot_course
+COURSE="$(cd "$(dirname "$0")" && pwd)"
 BOT=~/mybot
 cd "$COURSE"
 

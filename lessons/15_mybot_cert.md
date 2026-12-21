@@ -33,4 +33,4 @@
 
 ## EOF урока: скрипт eof15.sh
 
-    sh /storage/emulated/0/DCIM/max_bot_course/eof15.sh
+    sh eof15.sh

@@ -38,4 +38,4 @@
 
 ## EOF урока: скрипт eof14.sh
 
-    sh /storage/emulated/0/DCIM/max_bot_course/eof14.sh
+    sh eof14.sh

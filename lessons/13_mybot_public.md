@@ -39,4 +39,4 @@ tunnel.url всё равно не публикуем (стальное прав�
 Результат урока -- правка cmd_test в ~/mybot/main.py: ссылка читается
 из tunnel.url. Готовый eof13.sh лежит в корне курса:
 
-    sh /storage/emulated/0/DCIM/max_bot_course/eof13.sh
+    sh eof13.sh

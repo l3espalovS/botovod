@@ -1,7 +1,7 @@
 #!/bin/sh
 # eof15.sh -- урок 15: сертификат только в режиме экзамена (exam_<имя>.json)
 set -e
-COURSE=/storage/emulated/0/DCIM/max_bot_course
+COURSE="$(cd "$(dirname "$0")" && pwd)"
 cd "$COURSE"
 
 if ls lessons/15_* 2>/dev/null | grep -q .; then
@@ -44,7 +44,7 @@ cat > lessons/15_mybot_cert.md << 'MD'
 
 ## EOF урока: скрипт eof15.sh
 
-    sh /storage/emulated/0/DCIM/max_bot_course/eof15.sh
+    sh "$COURSE"/eof15.sh
 MD
 echo "== урок 15 создан"
 

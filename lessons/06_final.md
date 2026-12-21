@@ -86,7 +86,7 @@ python3 courseweb.py    # курс (уже запущен у вас)
 лежит в корне курса: создаёт web.py со страницей теста и прогоняет
 py_compile.
 
-    sh /storage/emulated/0/DCIM/max_bot_course/eof6.sh
+    sh eof6.sh
 
 Прогон урока: python ~/mybot/main.py (окно 1), python ~/mybot/web.py
 (окно 2), затем "тест" -> ссылка -> тест -> "стат".

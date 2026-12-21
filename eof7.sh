@@ -1,7 +1,7 @@
 #!/bin/sh
 # eof7.sh -- банк вопросов: тест собирается из data/questions.json
 set -e
-COURSE=/storage/emulated/0/DCIM/max_bot_course
+COURSE="$(cd "$(dirname "$0")" && pwd)"
 BOT=~/mybot
 cd "$COURSE"
 mkdir -p lessons

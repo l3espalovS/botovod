@@ -1,7 +1,7 @@
 #!/bin/sh
 # eof14.sh -- урок 14: несколько тестов ("тест", "тест от" -- разные банки)
 set -e
-COURSE=/storage/emulated/0/DCIM/max_bot_course
+COURSE="$(cd "$(dirname "$0")" && pwd)"
 cd "$COURSE"
 
 if ls lessons/14_* 2>/dev/null | grep -q .; then
@@ -45,7 +45,7 @@ cat > lessons/14_mybot_multi.md << 'MD'
 
 ## EOF урока: скрипт eof14.sh
 
-    sh /storage/emulated/0/DCIM/max_bot_course/eof14.sh
+    sh "$COURSE"/eof14.sh
 MD
 echo "== урок 14 создан"
 

@@ -49,4 +49,4 @@
 в корне курса: сохраняет имя из sender.name в сессию, переносит его
 в результаты и переписывает cmd_stat с группировкой по пользователям.
 
-    sh /storage/emulated/0/DCIM/max_bot_course/eof8.sh
+    sh eof8.sh

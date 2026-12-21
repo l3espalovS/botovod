@@ -48,4 +48,4 @@ load() пытался сделать dict.update(список) -- падал с 
 Результат этого урока -- веб-слой теста (web.py). Готовый скрипт
 лежит в корне курса:
 
-    sh /storage/emulated/0/DCIM/max_bot_course/eof6.sh
+    sh eof6.sh

@@ -7,7 +7,9 @@ import hashlib, io, os, time
 EXCLUDE_FILES = {"MANIFEST.txt", "MANIFEST_CHECK.txt", "codeshot.sh",
                  "manifest.sh", "mybot_code.txt",
                  "fix_order.sh", "fix_manifest.sh", "fix_fonts_eofs.sh",
-                 "fix_leak.sh", "prepare_sale.sh", "patch_content.sh"}
+                 "fix_leak.sh", "prepare_sale.sh", "patch_content.sh",
+                 "fix16.sh", "fix_train_exam.sh", "make_sale.sh",
+                 "fix_pkg_check.sh", "make_buyer.sh"}
 EXCLUDE_DIR = {"__pycache__", "data"}
 rows = []
 for root, dirs, files in os.walk("."):

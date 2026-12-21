@@ -49,4 +49,4 @@
 
 Результат урока -- чистый пакет бота для передачи заказчику:
 
-    sh /storage/emulated/0/DCIM/max_bot_course/eof16.sh
+    sh eof16.sh

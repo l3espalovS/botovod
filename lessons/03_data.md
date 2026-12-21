@@ -274,4 +274,4 @@ users.json поглотился results.json -- прогресс теперь в
 Готовый eof3.sh лежит в корне курса: создаёт все пять каркасов сразу
 и проверяет каждый json.tool-ом (идемпотентно: существующие не трогает).
 
-    sh /storage/emulated/0/DCIM/max_bot_course/eof3.sh
+    sh eof3.sh

@@ -157,4 +157,4 @@ sh dump_code.sh
 Создаёт шаблон промпта-ТЗ по правилам урока: роль, пользователи,
 функции, данные, среда, критерий готовности -- файл в ~/mybot/prompts/.
 
-    sh /storage/emulated/0/DCIM/max_bot_course/eof8a.sh
+    sh eof8a.sh

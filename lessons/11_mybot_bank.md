@@ -67,5 +67,5 @@ correct -- целое, options -- непустой список. Правило 
 
 Банк вопросов и идемпотентное пополнение -- два скрипта в корне курса:
 
-    sh /storage/emulated/0/DCIM/max_bot_course/eof7.sh    # перенос банка в web.py
-    sh /storage/emulated/0/DCIM/max_bot_course/eof7b.sh   # добавление вопроса в банк
+    sh eof7.sh    # перенос банка в web.py
+    sh eof7b.sh   # добавление вопроса в банк
