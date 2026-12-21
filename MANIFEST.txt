@@ -1,7 +1,7 @@
 МАНИФЕСТ ЦЕЛОСТНОСТИ КУРСА
 Курс: Ботовод: создаём ботов с помощью ИИ без навыков программирования
 Автор: Беспалов Сергей Сергеевич (l3espalov)
-Дата расчёта: 21.12.2026 11:15
+Дата расчёта: 21.12.2026 11:17
 Алгоритм: SHA-256
 
 -------------------------------------------------------------------------------
@@ -58,7 +58,8 @@ b72d01119d8a76f3fddf484ddfea58cd03b9e5d692a0a8f47a50600d1c6685b7  lessons/07_tun
 6851f825a09ab6d43a72e70747fb4f478dd10358d2a435144cf045b8ce21f8cc  lessons/13_mybot_public.md
 ce21071ec64271b1ae8288ef3d4049d0b9ae75b8ce4975b58c213f7a55cc2d4b  lessons/14_mybot_multi.md
 2b248584430e4c941c918906c1799a60b5d0ea6f98b21b8feaa6f2573b46e344  lessons/15_mybot_cert.md
-91ee2955278c804d6f7e10267846abfb37eb9ad5613f768eed9200ae5e76abef  lessons/16_mybot_final.md
+7b5f2d93b3ddb1f575bd35c57c0e9982304f6a938fa43f0bd43f0815bf921bd1  lessons/16_mybot_final.md
+bce44c8bc4b34ae12f02b8a362bfa0ea248dd0aa917a7511805a86b3257c1ede  make_sale.sh
 ea0e8f7cc299b0edb0796fa2cdd9c4dfd142da4b1cb1d176d2c8a4ce0eb61145  snapshot.sh
 88cba2dcb41a7c4aa6396f3ec7bd3393a3ce96accf4f6062a1e91cd51f736164  start.sh
 91370de7b25bab7d1d3fe7bf441b584edaf69e90a666ea2e591bbac0e9d18327  start_win.bat
