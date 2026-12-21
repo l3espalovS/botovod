@@ -5,6 +5,7 @@ PROJ="$1"
 cd "$PROJ" || exit 1
 cat > .gitignore <<'GI'
 bot_config.py
+bot_secrets.py
 *.log
 *.pid
 tunnel.*

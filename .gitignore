@@ -8,3 +8,6 @@ __pycache__/
 .thumbnails/
 mybot_dump.txt
 bot_secrets.py
+tunnel.url
+data/
+mybot_code.txt
