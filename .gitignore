@@ -6,3 +6,5 @@ course_sessions.json
 *.log
 __pycache__/
 .thumbnails/
+mybot_dump.txt
+bot_secrets.py

@@ -1,11 +1,10 @@
 МАНИФЕСТ ЦЕЛОСТНОСТИ КУРСА
-Курс: Ботовод: создаём ботов с помощью ИИ без навыков программирования
+Курс: Ботовод: создаём ботов с помощью ИИ
 Автор: Беспалов Сергей Сергеевич (l3espalov)
-Дата расчёта: 21.12.2026 10:44
-Алгоритм: SHA-256
+Дата расчёта: 21.12.2026 10:54
 
 -------------------------------------------------------------------------------
-d3145ebaf475104d950ab16311f3282395812609a55eb26bca7ea294e67047cf  .gitignore
+cfb88b678bf0863282d2a672d4d67262f87638b8f247f2cff971f61dab910138  .gitignore
 7126c128582ffbc8ae4fea529f03114d782e4bb6f5a84a357799190abb438ddd  COPYRIGHT.txt
 c7c5d7c7c5781981065faf1b4c3a0390652d31dfea452858d9f391c535cde950  INSTALL.pdf
 04bd183dd7d0d29b78c056a87487d1a3c953133e15d288adc7007f340e237e5d  LICENSE.txt
@@ -51,6 +50,7 @@ b72d01119d8a76f3fddf484ddfea58cd03b9e5d692a0a8f47a50600d1c6685b7  lessons/07_tun
 29c2a88715780bbcb8d47d713e47552e1ebb2cc876d04dce2534d7dd6a2bd211  lessons/10_mybot_web.md
 76d1049560cd45dcbaa98ad260e149cad5881fc10766b9e55b84294a6c65c5da  lessons/11_mybot_bank.md
 e8b2601ce4f22e486290b9294396c214ba0403522895b47bfb6e07ffca403e93  lessons/12_mybot_stats.md
+24f0d4aea4610409dabe4f4e94b31efccc3310dbceea9ae58f8a3569b1216461  mybot_code.txt
 ea0e8f7cc299b0edb0796fa2cdd9c4dfd142da4b1cb1d176d2c8a4ce0eb61145  snapshot.sh
 88cba2dcb41a7c4aa6396f3ec7bd3393a3ce96accf4f6062a1e91cd51f736164  start.sh
 91370de7b25bab7d1d3fe7bf441b584edaf69e90a666ea2e591bbac0e9d18327  start_win.bat
@@ -69,5 +69,6 @@ a6d72985f4bf82550d1d5a4fb3e037d760285ded54ae0462a9702439fde5317d  tunnel.sh
 979ec79417a44d55dd71ae4bec8b8644da86a65806299a63d30d67bb561c9e4f  untunnel.sh
 
 Проверка: sha256sum -c MANIFEST_CHECK.txt
-В проверке не участвуют MANIFEST.txt, MANIFEST_CHECK.txt и служебные скрипты.
+В проверке не участвуют манифесты, служебные скрипты и дампы бота.
 © 2026 Беспалов Сергей Сергеевич (l3espalov). Все права защищены.
+
