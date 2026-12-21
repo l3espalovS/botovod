@@ -184,7 +184,7 @@ def cmd_test(user_id, chat_id):
 со второго устройства.
 
 
-## EOF: собрать чат-слой
+## EOF урока: скрипт eof5.sh
 
     sh eof5.sh
 
@@ -207,7 +207,7 @@ botapi.max.ru отвечает 401 с подсказкой про verify.token -
 Проверка живого токена:
 
     curl -sS -w "\nHTTP:%{http_code}\n" https://platform-api2.max.ru/me \
-      -H "Authorization: $ТОКЕН"
+-H "Authorization: $ТОКЕН"
 
 ### Грабли-различалка
 
@@ -235,7 +235,7 @@ requests и любые Python-приложения, поэтому после п
     # проверка формата: PEM начинается с -----BEGIN, DER -- с байта 0x30
     import ssl
     for p in ("~/certs/ru_root.pem", "~/certs/ru_sub.pem"):
-        ...
+...
     EOF
     cat ~/certs/ru_root.pem ~/certs/ru_sub.pem >> $PREFIX/etc/tls/cert.pem
 
@@ -262,8 +262,8 @@ requests и любые Python-приложения, поэтому после п
 Блок сообщения лежит на верхнем уровне апдейта, без ключа payload:
 
     {"message": {"recipient": {"chat_id": ...},
-                 "body": {"text": "..."},
-                 "sender": {"user_id": ...}},
+"body": {"text": "..."},
+"sender": {"user_id": ...}},
      "update_type": "message_created"}
 
 Курсор платформы -- поле marker в ответе /updates, а не update_id

@@ -1,7 +1,7 @@
 МАНИФЕСТ ЦЕЛОСТНОСТИ КУРСА
 Курс: Ботовод: создаём ботов с помощью ИИ без навыков программирования
 Автор: Беспалов Сергей Сергеевич (l3espalov)
-Дата расчёта: 21.12.2026 10:23
+Дата расчёта: 21.12.2026 10:39
 Алгоритм: SHA-256
 
 -------------------------------------------------------------------------------
@@ -31,10 +31,10 @@ ae51f464aab41abcb0424decbe6fa960c736be7afd9262098e96d485229afabc  eof5.sh
 0d222707bf333a67cff139f064b6ae13e81dbdff0c599a9c72d207b28915a4d0  eof7.sh
 48cd2fc5c5bf0ceb8799288dcf69fbf6f93afa165563ad97bead046b3e31c7ca  eof7b.sh
 c2b5d891adf8735b0ab593ddc65d7f179c85fe1a07907e3a00a52fe8f6283d6b  eof8.sh
+da86e9d14b9f35dd39549a0f7c5a0c6f25cea515fe6f7ce46d2e59d95889c990  eof8a.sh
 fe27952594cc233fad7900091e5e419d0c335d18ed70330343cc4de157d4f1a2  eof9.sh
 bc4883716fe49858e845acfff661f5936b8eb2ee8ff2ca86fc5254c97665058a  fix4.sh
 1f6440c32cec484129128848c3a7a655b0189cf4ceeba132db2801bd1f428e07  fix6_all.sh
-080ac993c71b28d4d4d90df6d581794fa0cee4561268a5155f36e5de062a9654  fix_manifest.sh
 920d15f42504b0a5b394380fcb8b97801fd6becf6055577d06f30961c6653fa2  install.sh
 50e53d89306fbcb71b1965e0e444234c2ecacee16d2383b68af09f4e419aabc7  install_win.bat
 84ac146aba89e8ad4c1507752a6663c84ae963603efd52b65d762a07b41115db  lessons/00_intro.md
@@ -42,14 +42,14 @@ bc4883716fe49858e845acfff661f5936b8eb2ee8ff2ca86fc5254c97665058a  fix4.sh
 045e753a6b3ecb343d637b2b326b7fc509ade667fe305c941123a1c76fa585c3  lessons/02_anatomy.md
 49d76ed96a703bb1a853f8fd0fb281dfb214ced1c69e8a8b013633bb62cd71d5  lessons/03_data.md
 d2364e8a9f8a88ec302be9b45896740a24285a65df873deff0e43fd420f6f4d9  lessons/04_web.md
-9f8ed6fc009ee0cb2ad69662fac74a65c6863739d77c7473361ab56117f4fb80  lessons/05_chat.md
-8eb65ad7a98ae404c05ef1d0cef2fa21cf0cd5c9a8936cf5866a68309045aa80  lessons/06_final.md
-0aa77be743281201b2773b234962ba26fc31218486690462f73b6404a2439996  lessons/07_tunnel.md
-23142b251bdde953e6d5abde911b0bd8b78e6d141aa591a07fd7bd352620876d  lessons/08_alice.md
+58ac714fd5f8d424db848dc4a2b39c290dd8f2f916aad36819b9f310f1d2a282  lessons/05_chat.md
+ac07756a7a31449e39a2bf8833229767602690b11e945ae605c1ba2b46aad451  lessons/06_final.md
+b72d01119d8a76f3fddf484ddfea58cd03b9e5d692a0a8f47a50600d1c6685b7  lessons/07_tunnel.md
+4a36f4abef6e92a434ce923ff9d2e352d144f22f55755086dbc7543d1580c853  lessons/08_alice.md
 47ab641e0f835e42b74cc8d2616f1059efce16b73cfdb5aa3cc6b47d5efe0773  lessons/09_git.md
-05ed19828a8735c1d9e125d044fc4f494aa3e9f8302387cda74a05a8a1c18a43  lessons/10_mybot_web.md
-61d8a1cd10591cad989111322e166b2a42825e526c4920a5a937df1763e00b02  lessons/11_mybot_bank.md
-98eaae4e58bb70b3c4c23e6a89076726e003bed1c9de75d58b39efcb7ef290fa  lessons/12_mybot_stats.md
+29c2a88715780bbcb8d47d713e47552e1ebb2cc876d04dce2534d7dd6a2bd211  lessons/10_mybot_web.md
+76d1049560cd45dcbaa98ad260e149cad5881fc10766b9e55b84294a6c65c5da  lessons/11_mybot_bank.md
+e8b2601ce4f22e486290b9294396c214ba0403522895b47bfb6e07ffca403e93  lessons/12_mybot_stats.md
 ea0e8f7cc299b0edb0796fa2cdd9c4dfd142da4b1cb1d176d2c8a4ce0eb61145  snapshot.sh
 88cba2dcb41a7c4aa6396f3ec7bd3393a3ce96accf4f6062a1e91cd51f736164  start.sh
 91370de7b25bab7d1d3fe7bf441b584edaf69e90a666ea2e591bbac0e9d18327  start_win.bat
@@ -61,13 +61,12 @@ abe5ae25f49c7091691730eddda7c9cd4279fae5601a36062e7ac64261cfd232  static/mock_qu
 e177574f9e49e80f1f08d86744249d2a4ad01c33c8a5a5198dd96f494e4064b8  static/style.css
 2402465021c2ce92b7f7d353250514b3444e8404cc3683faf61ffea59a82bd36  stop.sh
 b78e61845f5d1ead6e08ee2441c45be4820e50a8d3ec4aab969262547e7632b5  stop_win.bat
-9605bd14762f00a6f3f4a8e31bfc8812bf9a46d21b071d76f29ff02a3fcfe3ed  tunnel.log
-3fd9ea6825aa616784499a15d996acd83a41b7cb3f999ed22add7456140d992b  tunnel.pid
+1460ab5e54df70f2ae408fbe8c7bd0315b498f6ea395ae17f9741c6d8ea27896  tunnel.log
+0446edba277fa1f75fb6ae7cee4eb78537832c5b90d78ab0ccc64e583d101596  tunnel.pid
 a6d72985f4bf82550d1d5a4fb3e037d760285ded54ae0462a9702439fde5317d  tunnel.sh
-549c098a49681885c1dbc9dae589f81891e3ec225961684db519507505a8ea0c  tunnel.url
+2efba7e67017900f7d8f431cab80d04cf7505c2f3014499eca2f0cc6ca133fa5  tunnel.url
 979ec79417a44d55dd71ae4bec8b8644da86a65806299a63d30d67bb561c9e4f  untunnel.sh
 
 Проверка: sha256sum -c MANIFEST_CHECK.txt
-В проверке не участвуют MANIFEST.txt, MANIFEST_CHECK.txt,
-codeshot.sh и fix_order.sh: чек-файл не может проверять сам себя.
+В проверке не участвуют MANIFEST.txt, MANIFEST_CHECK.txt и служебные скрипты.
 © 2026 Беспалов Сергей Сергеевич (l3espalov). Все права защищены.
