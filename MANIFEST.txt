@@ -1,7 +1,7 @@
 МАНИФЕСТ ЦЕЛОСТНОСТИ КУРСА
 Курс: Ботовод: создаём ботов с помощью ИИ без навыков программирования
 Автор: Беспалов Сергей Сергеевич (l3espalov)
-Дата расчёта: 21.12.2026 10:01
+Дата расчёта: 21.12.2026 10:04
 Алгоритм: SHA-256
 
 -------------------------------------------------------------------------------
@@ -9,11 +9,9 @@ d3145ebaf475104d950ab16311f3282395812609a55eb26bca7ea294e67047cf  .gitignore
 7126c128582ffbc8ae4fea529f03114d782e4bb6f5a84a357799190abb438ddd  COPYRIGHT.txt
 c7c5d7c7c5781981065faf1b4c3a0390652d31dfea452858d9f391c535cde950  INSTALL.pdf
 04bd183dd7d0d29b78c056a87487d1a3c953133e15d288adc7007f340e237e5d  LICENSE.txt
-bca84aba9fb3efcda8b9a492da2dbde9f6ac0833596878ca34ca5ee21b5aa3e6  MANIFEST.txt
-9f5f673a5227c40ed1a03e0ce571fb0323a118b981cf33d0811d4dfeab2e5d61  MANIFEST_CHECK.txt
 357c9f013e86e766fec1b1d36eb126f74feb792b1510de49ad2d612cf849b5da  PASSPORT_COURSE.pdf
 0ab03f4384023d3c54fc132c49a473c75dbded66681433a6ce8e9417e471f32d  PRESENTATION_AVZ.pdf
-fdc841de044c3db4d6ab13ba05671ecd0b6b595dd696d73dc0c7f1d1bd7addd1  README.txt
+8a18f2f214ca90638799a87ab6c46d5be45d7839e2e52034bd3a4003293a0b7e  README.txt
 0d3a2a666fbe5dd1e8d0527fa0475250105095773a2e041a616183afa94e1f8e  __pycache__/courseweb.cpython-314.pyc
 936a43fea6e8e525bcc0f81acd9c3d21b4fc4b9b68acea7906d698005afc6504  certs/ru_root.pem
 f0ae589f36774f29ef3648f7984b08d42fcce6f1ffeeb6236d773daeb2744ea6  certs/ru_sub.pem
@@ -35,6 +33,7 @@ ae51f464aab41abcb0424decbe6fa960c736be7afd9262098e96d485229afabc  eof5.sh
 fe27952594cc233fad7900091e5e419d0c335d18ed70330343cc4de157d4f1a2  eof9.sh
 bc4883716fe49858e845acfff661f5936b8eb2ee8ff2ca86fc5254c97665058a  fix4.sh
 1f6440c32cec484129128848c3a7a655b0189cf4ceeba132db2801bd1f428e07  fix6_all.sh
+9cffaca79d27bd81fc7dbabc01b320df21cab4fbe54fe808e911b0c8f466f5ab  fix_manifest.sh
 920d15f42504b0a5b394380fcb8b97801fd6becf6055577d06f30961c6653fa2  install.sh
 50e53d89306fbcb71b1965e0e444234c2ecacee16d2383b68af09f4e419aabc7  install_win.bat
 84ac146aba89e8ad4c1507752a6663c84ae963603efd52b65d762a07b41115db  lessons/00_intro.md
@@ -49,6 +48,7 @@ d2364e8a9f8a88ec302be9b45896740a24285a65df873deff0e43fd420f6f4d9  lessons/04_web
 47ab641e0f835e42b74cc8d2616f1059efce16b73cfdb5aa3cc6b47d5efe0773  lessons/09_git.md
 05ed19828a8735c1d9e125d044fc4f494aa3e9f8302387cda74a05a8a1c18a43  lessons/10_mybot_web.md
 61d8a1cd10591cad989111322e166b2a42825e526c4920a5a937df1763e00b02  lessons/11_mybot_bank.md
+ea0e8f7cc299b0edb0796fa2cdd9c4dfd142da4b1cb1d176d2c8a4ce0eb61145  snapshot.sh
 88cba2dcb41a7c4aa6396f3ec7bd3393a3ce96accf4f6062a1e91cd51f736164  start.sh
 91370de7b25bab7d1d3fe7bf441b584edaf69e90a666ea2e591bbac0e9d18327  start_win.bat
 b51e6c583c5d60004f04e7edd167c74ff726306aa1c9b3d5a985154f4562ea5d  static/app.js
@@ -66,4 +66,6 @@ a6d72985f4bf82550d1d5a4fb3e037d760285ded54ae0462a9702439fde5317d  tunnel.sh
 979ec79417a44d55dd71ae4bec8b8644da86a65806299a63d30d67bb561c9e4f  untunnel.sh
 
 Проверка: sha256sum -c MANIFEST_CHECK.txt
+В проверке не участвуют MANIFEST.txt, MANIFEST_CHECK.txt,
+codeshot.sh и fix_order.sh: чек-файл не может проверять сам себя.
 © 2026 Беспалов Сергей Сергеевич (l3espalov). Все права защищены.
