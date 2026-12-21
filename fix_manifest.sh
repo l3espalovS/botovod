@@ -28,12 +28,12 @@ io.open("MANIFEST.txt", "w", encoding="utf-8").write(
     "codeshot.sh и fix_order.sh: чек-файл не может проверять сам себя.\n"
     "© 2026 Беспалов Сергей Сергеевич (l3espalov). Все права защищены.\n")
 io.open("MANIFEST_CHECK.txt", "w", encoding="utf-8").write(body + "\n")
-print("== MANIFEST пересчитан:", len(rows), "файлов (после всех правок)")
+print("== MANIFEST пересчитан:", len(rows), "файлов")
 EOF
 sha256sum -c MANIFEST_CHECK.txt 2>&1 | tail -2
 sha256sum -c MANIFEST_CHECK.txt > /dev/null 2>&1 && echo "== MANIFEST сходится" \
     || echo "!! снова не сходится -- кидай вывод целиком"
 git add -A
-git commit -q -m "MANIFEST: пересчёт после правок, чек без само-ссылки. 21.12.2026"
+git commit -q -m "Урок 12 + MANIFEST: пересчёт после правок, чек без само-ссылки. 21.12.2026"
 git push || echo "== push не прошёл, сохранено локально"
-sh codeshot.sh "manifest-сходится"
+sh codeshot.sh "урок-12-залит"
