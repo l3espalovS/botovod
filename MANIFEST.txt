@@ -1,7 +1,7 @@
 МАНИФЕСТ ЦЕЛОСТНОСТИ КУРСА
 Курс: Ботовод: создаём ботов с помощью ИИ без навыков программирования
 Автор: Беспалов Сергей Сергеевич (l3espalov)
-Дата расчёта: 21.12.2026 10:39
+Дата расчёта: 21.12.2026 10:44
 Алгоритм: SHA-256
 
 -------------------------------------------------------------------------------
@@ -9,6 +9,7 @@ d3145ebaf475104d950ab16311f3282395812609a55eb26bca7ea294e67047cf  .gitignore
 7126c128582ffbc8ae4fea529f03114d782e4bb6f5a84a357799190abb438ddd  COPYRIGHT.txt
 c7c5d7c7c5781981065faf1b4c3a0390652d31dfea452858d9f391c535cde950  INSTALL.pdf
 04bd183dd7d0d29b78c056a87487d1a3c953133e15d288adc7007f340e237e5d  LICENSE.txt
+2b3e369cca02aabcf465bfacd1008c50e4441fc7796eec6b5ba340e91f80c47b  LICENSE_SALE.txt
 357c9f013e86e766fec1b1d36eb126f74feb792b1510de49ad2d612cf849b5da  PASSPORT_COURSE.pdf
 0ab03f4384023d3c54fc132c49a473c75dbded66681433a6ce8e9417e471f32d  PRESENTATION_AVZ.pdf
 8a18f2f214ca90638799a87ab6c46d5be45d7839e2e52034bd3a4003293a0b7e  README.txt
