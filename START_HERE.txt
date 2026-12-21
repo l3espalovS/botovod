@@ -4,7 +4,9 @@
 
 1. Установи Termux (Android) или Python 3 на ПК.
 2. Распакуй архив в удобную папку курса.
-3. sh install.sh -- установка окружения (Termux).
+3. Termux: sh install.sh.  Windows: читать INSTALL_WIN.md
+   (Python + Git for Windows, работать в Git Bash),
+   install.sh на Windows не запускать.
 4. Открой README.txt, затем lessons/00_intro.md.
 5. Уроки выполняй по порядку. eof-скрипты запускай из КОРНЯ курса:
    sh eof1.sh -- и так далее, урок подскажет какой.

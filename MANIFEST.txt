@@ -1,19 +1,20 @@
 МАНИФЕСТ ЦЕЛОСТНОСТИ КУРСА
 Курс: Ботовод: создаём ботов с помощью ИИ без навыков программирования
 Автор: Беспалов Сергей Сергеевич (l3espalov)
-Дата расчёта: 21.12.2026 11:48
+Дата расчёта: 21.12.2026 11:51
 Алгоритм: SHA-256
 
 -------------------------------------------------------------------------------
 869469d74f8ce6b334585faee563d93fb3b152f8db3444440563267f7c752e47  .gitignore
 7126c128582ffbc8ae4fea529f03114d782e4bb6f5a84a357799190abb438ddd  COPYRIGHT.txt
 c7c5d7c7c5781981065faf1b4c3a0390652d31dfea452858d9f391c535cde950  INSTALL.pdf
+1d657d50ef0ead44362971ef5929cce72ac7d6c8c4f8ee137830190f4d0f7108  INSTALL_WIN.md
 04bd183dd7d0d29b78c056a87487d1a3c953133e15d288adc7007f340e237e5d  LICENSE.txt
 2b3e369cca02aabcf465bfacd1008c50e4441fc7796eec6b5ba340e91f80c47b  LICENSE_SALE.txt
 357c9f013e86e766fec1b1d36eb126f74feb792b1510de49ad2d612cf849b5da  PASSPORT_COURSE.pdf
 0ab03f4384023d3c54fc132c49a473c75dbded66681433a6ce8e9417e471f32d  PRESENTATION_AVZ.pdf
 8447a91e2d200a2479b7e1384185a8c20d134f94ccc7472d3fc6e873c6d66d8c  README.txt
-767632675dea5468fb4551c2a0f85173a7d4445ed57fb890ad6a0d22e4808f48  START_HERE.txt
+a8a455efff54a50171346dfa4ffb65d33c5eceaa85c06cb0a2571d91801e60c8  START_HERE.txt
 936a43fea6e8e525bcc0f81acd9c3d21b4fc4b9b68acea7906d698005afc6504  certs/ru_root.pem
 f0ae589f36774f29ef3648f7984b08d42fcce6f1ffeeb6236d773daeb2744ea6  certs/ru_sub.pem
 ce413c93e907e6f126d986f5e544bc1a179aa973eaf8312831dc6c785f7c86e7  course_fix1.sh
