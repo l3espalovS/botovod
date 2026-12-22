@@ -172,7 +172,7 @@ def page(title, body):
         "<script src='/static/app.js'></script>"
         "<footer class='foot'>© 2026 Беспалов Сергей Сергеевич "
         "(l3espalov) · условия использования -- в файле LICENSE.txt"
-        "</footer></body></html>")
+        "</footer><script src="/static/js/starfield.js" defer></script></body></html>")
 
 
 class H(http.server.BaseHTTPRequestHandler):
