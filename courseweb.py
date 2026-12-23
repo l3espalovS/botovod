@@ -2,7 +2,7 @@
 # courseweb.py -- веб-интерфейс курса (localhost:8910)
 # v4: домик в шапке, интро-блок, склейка абзацев, таблицы,
 #     чек-боксы (в том числе внутри списков), последний урок
-#     без "Далее", подвал с копирайтом, название "Ботовод".
+#     без "Далее", подвал с копирайтом, название "l3otschool".
 import http.server, os, re
 
 DIR = os.path.dirname(os.path.abspath(__file__))
@@ -66,7 +66,7 @@ def _inline(s):
 _STOP = re.compile(r"^(#{1,4}\s|- |\d+\.\s|> |```|!\[|\[|\|)")
 
 
-def md2html(md):
+def md2html(md, key=""):
     out, code = [], False
     lines = md.split("\n")
     i = 0
@@ -124,9 +124,9 @@ def md2html(md):
             full = " ".join(parts)
             mcb = re.match(r"^\[([ xX])\]\s*(.*)$", full)
             if mcb:
-                full = ("&#9745; " if mcb.group(1).lower() == "x"
-                        else "&#9744; ") + mcb.group(2)
-            out.append("<li>%s</li>" % _inline(full))
+                out.append("<li>%s</li>" % cbx(mcb.group(2), key))
+            else:
+                out.append("<li>%s</li>" % _inline(full))
             continue
         if st.startswith("> "):
             out.append("<blockquote>%s</blockquote>" % _inline(st[2:]))
@@ -140,9 +140,7 @@ def md2html(md):
             continue
         m = re.match(r"^\[([ xX])\]\s*(.*)$", st)
         if m:
-            out.append("<p class='chk'>%s %s</p>" % (
-                "&#9745; " if m.group(1).lower() == "x"
-                else "&#9744; ", _inline(m.group(2))))
+            out.append("<p class='chk'>%s</p>" % cbx(m.group(2), key))
             i += 1
             continue
         parts = [st]
@@ -159,21 +157,51 @@ def md2html(md):
     return "\n".join(out)
 
 
-def page(title, body):
-    return ("<!doctype html><html lang='ru'><head><meta charset='utf-8'>"
-        "<meta name='viewport' content='width=device-width, "
-        "initial-scale=1'><title>" + _esc(title) + "</title>"
-        "<link rel='stylesheet' href='/static/style.css'></head>"
-        "<body><header><a class='hb' href='/' title='На главную'>"
-        "&#127968;</a><b>"
-        + _esc(title) + "</b>"
-        "<button class='thb' onclick='toggleTheme()'>"
-        "&#127769;</button></header><main>" + body + "</main>"
-        "<script src='/static/app.js'></script>"
-        "<footer class='foot'>© 2026 Беспалов Сергей Сергеевич "
-        "(l3espalov) · условия использования -- в файле LICENSE.txt"
-        "</footer><script src="/static/js/starfield.js" defer></script></body></html>")
+def cbx(text, key):
+    import hashlib as _h
+    h = _h.md5((key + "|" + text).encode("utf-8")).hexdigest()[:8]
+    k = "chk_" + _a(key) + "_" + h
+    return ("<label class='cbx'><input type='checkbox' data-chk='%s' "
+            "style='accent-color:#3ec6f0'>%s</label>" % (k, _inline(text)))
 
+
+CHK_JS = ("<script>(function(){"
+    "var cs=document.querySelectorAll(\"input[data-chk]\");"
+    "for(var i=0;i<cs.length;i++){(function(c){"
+    "var k=\"l3ochk_\"+location.pathname+\"_\"+c.getAttribute(\"data-chk\");"
+    "try{if(localStorage.getItem(k)==\"1\")c.checked=true;}catch(e){}"
+    "c.addEventListener(\"change\",function(){try{"
+    "localStorage.setItem(k,c.checked?\"1\":\"0\");}catch(e){}});"
+    "})(cs[i]);}})();</script>")
+
+
+def page(title, body):
+    import time as _t
+    v = str(int(_t.time()))
+    home = ("<svg class='hico' viewBox='0 0 24 24' aria-hidden='true'>"
+        "<path d='M3 11.5 L12 4 L21 11.5'/>"
+        "<path d='M6 10.5 V20 H18 V10.5'/>"
+        "<path d='M10 20 V14.5 H14 V20'/></svg>")
+    return ("<!doctype html><html lang='ru'><head><meta charset='utf-8'>"
+        "<meta name='viewport' content='width=device-width, initial-scale=1'>"
+        "<meta name='theme-color' content='#050510'><title>" + _esc(title)
+        + "</title><link rel='stylesheet' href='/static/style.css'>"
+        "<link rel='stylesheet' href='/static/css/design.css?v=" + v + "'>"
+        "</head><body><canvas id='starfield' aria-hidden='true'></canvas>"
+        "<header class='c-head'>"
+        "<a class='c-logo' href='http://134.0.115.235/' title='l3otschool -- на сайт'>"
+        "<canvas class='lgo' width='48' height='48' aria-hidden='true'></canvas>"
+        "<span class='ltxt'>l3o<em>tschool</em></span></a>"
+        "<b class='c-title'>" + _esc(title) + "</b>"
+        "<a class='c-btn' href='/'>" + home
+        + "<span class='cbtn-tx'>На главную</span></a></header>"
+        "<main>" + body + "</main>"
+        "<script src='/static/js/starfield.js?v=" + v + "' defer></script>"
+        "<script src='/static/js/main.js?v=" + v + "' defer></script>"
+        "<script src='/static/app.js'></script>"
+        "<footer class='foot'>© 2026 l3otschool "
+        "· условия использования -- в файле LICENSE.txt</footer>"
+        + CHK_JS + "</body></html>")
 
 class H(http.server.BaseHTTPRequestHandler):
     def log_message(self, *a):
@@ -195,8 +223,11 @@ class H(http.server.BaseHTTPRequestHandler):
                     "<span class='ttl'>%s</span>"
                     "<span class='st' data-lid='%s'></span></a>"
                     % (_a(f), _esc(t), _a(f)))
-            body = ("<h1>&#129302; Ботовод: создаём ботов с помощью ИИ "
+            body = ("<p class='kicker'>// курс: навык будущего — в вашем телефоне</p>"
+                "<h1>l3otschool: создаём ботов с помощью ИИ "
                 "без навыков программирования</h1>"
+                "<p class='hero-sub'><span id='typewriter' aria-live='polite'></span>"
+                "<span class='caret' aria-hidden='true'></span></p>"
                 + INTRO +
                 "<p class='dim'>Уроков: %d. Прогресс хранится "
                 "в браузере.</p><div class='pb'>"
@@ -216,7 +247,7 @@ class H(http.server.BaseHTTPRequestHandler):
                 if ln.strip().startswith("#"):
                     title = ln.strip().lstrip("# ").strip()
                     break
-            body = md2html(md)
+            body = md2html(md, fn)
             body += ("<div class='donebox'><button class='db' "
                 "data-lid='%s' onclick='toggleDone(this)'>"
                 "&#10003; Урок пройден</button></div>" % _a(fn))

@@ -1,0 +1,46 @@
+(function () {
+  'use strict';
+  var reduce = window.matchMedia &&
+      matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Плавное появление блоков урока и карточек на главной */
+  var els = [].slice.call(document.querySelectorAll('main > *, main .card'));
+  if (els.length && !reduce) {
+    els.forEach(function (el) { el.classList.add('rv'); });
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(function (el) { io.observe(el); });
+    } else {
+      els.forEach(function (el) { el.classList.add('in'); });
+    }
+  }
+
+  /* Typewriter на главной */
+  var tw = document.getElementById('typewriter');
+  if (tw) {
+    var phrases = [
+      'Создавай ботов не кодом, а диалогом с ИИ.',
+      '17 уроков: от терминала до работающего бота на MAX.',
+      'Каждый урок завершается eof-скриптом — одна команда, все файлы.'
+    ];
+    var pi = 0, ci = 0, del = false;
+    if (reduce) { tw.textContent = phrases[0]; }
+    else {
+      (function tick() {
+        var t = phrases[pi];
+        tw.textContent = t.slice(0, ci);
+        var pause = 45;
+        if (!del) { ci++; if (ci > t.length) { del = true; pause = 1800; } }
+        else { ci--; if (ci === 0) { del = false; pi = (pi + 1) % phrases.length; pause = 350; } }
+        setTimeout(tick, pause);
+      })();
+    }
+  }
+})();

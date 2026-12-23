@@ -10,7 +10,7 @@
 - создаёт сессию теста и отправляет ссылку;
 - отвечает на «стат» сводкой из `results.json`.
 
-## Каркас main.py
+## Каркас `main.py`
 
 Токен бота хранится в `bot_secrets.py` — файл создаётся один раз
 на устройстве, в чат и в код никогда не вставляется.
@@ -77,7 +77,7 @@ def loop():
 
 1. генерирует токен: `secrets.token_hex(8)` — 16 символов;
 2. пишет запись в `sessions.json`;
-3. отправляет ссылку `http://твой-адрес:8902/t?token=...`.
+3. отправляет ссылку `http://твой-адрес:8902/t?token=`....
 
 ```python
 def cmd_test(user_id, chat_id):
@@ -162,17 +162,17 @@ def cmd_test(user_id, chat_id):
 **Синдром вечного «нет связи, ждём»** -- три причины, проверяемые
 по очереди:
 
-1. токен: curl -s "https://botapi.max.ru/me?access_token=ВАШ_ТОКЕН"
+1. токен: `curl -s "https://botapi.max.ru/me?access_token=ВАШ_ТОКЕН"`
    -- если в ответе JSON с данными бота, токен жив; если error -- битый;
-2. сеть: curl -s -o /dev/null -w "%{http_code}" https://botapi.max.ru
+2. сеть: `curl -s -o /dev/null -w "%{http_code}" https://botapi.max.ru`
    -- любой код лучше 000;
 3. текст исключения: печатайте его целиком (print(repr(e))), а не
    своё «нет связи» -- в нём уже половина диагноза.
 
-**bot_secrets.py в .gitignore -- не паранойя.** Закоммиченный токен
+**`bot_secrets.py` в `.gitignore` -- не паранойя.** Закоммиченный токен
 остаётся в истории git навсегда: удаление файла из последнего коммита
 не убирает его из прошлых. Лечение одно -- отозвать токен и выпустить
-новый. Проверка перед пушем: git log -p | grep MAX_TOKEN.
+новый. Проверка перед пушем: `git log -p | grep MAX_TOKEN`.
 
 **Не спамьте в API.** Long-poll сам по себе бережный, но ответы на
 команды шлите с паузой: между двумя send() -- не меньше секунды,
@@ -184,14 +184,16 @@ def cmd_test(user_id, chat_id):
 со второго устройства.
 
 
-## EOF урока: скрипт eof5.sh
+## EOF урока: скрипт `eof5.sh`
 
-    sh eof5.sh
+```bash
+sh eof5.sh
+```
 
-Скрипт создаст main.py (long-poll, команды тест/стат/помощь),
-bot_secrets.py.example и пропишет bot_secrets.py в .gitignore.
+Скрипт создаст `main.py` (long-poll, команды тест/стат/помощь),
+`bot_secrets.py`.example и пропишет `bot_secrets.py` в `.gitignore`.
 Без токена бот стартует в холостом режиме и выйдет с подсказкой --
-заполните bot_secrets.py и запускайте снова.
+заполните `bot_secrets.py` и запускайте снова.
 
 
 ---
@@ -199,20 +201,22 @@ bot_secrets.py.example и пропишет bot_secrets.py в .gitignore.
 ## Миграция API MAX (июль 2026): заголовок вместо параметра и российский TLS
 
 С 19 июля 2026 года токен бота передаётся только заголовком
-Authorization (без слова Bearer), параметр access_token больше не
-работает, а запросы идут на домен platform-api2.max.ru. Старый домен
-botapi.max.ru отвечает 401 с подсказкой про verify.token -- это не
+Authorization (без слова Bearer), параметр `access_token` больше не
+работает, а запросы идут на домен `platform-api2.max.ru`. Старый домен
+`botapi.max.ru` отвечает 401 с подсказкой про `verify.token` -- это не
 битый токен, а устаревший способ его передачи.
 
 Проверка живого токена:
 
-    curl -sS -w "\nHTTP:%{http_code}\n" https://platform-api2.max.ru/me \
+```bash
+curl -sS -w "\nHTTP:%{http_code}\n" https://platform-api2.max.ru/me \
 -H "Authorization: $ТОКЕН"
+```
 
 ### Грабли-различалка
 
 - 401 Unauthorized -- токен не принят (битый) или передан старым
-  способом (параметром access_token, на старом домене);
+  способом (параметром `access_token`, на старом домене);
 - HTTP:000 + SSL certificate problem: unable to get local issuer
   certificate -- не установлен российский корневой сертификат; токен
   при этом может быть совершенно живым, сеть и токен ни при чём;
@@ -226,18 +230,22 @@ CA, которого нет в стандартных CA-наборах Termux. 
 requests и любые Python-приложения, поэтому после починки оживает и
 учебный бот, и всё, что ходит на российские сервисы (GigaChat и др.).
 
-    mkdir -p ~/certs
-    # вариант 1: сертификаты уже есть в другом проекте (KMVP и т.п.) --
-    # скопировать их в ~/certs, скачивание не нужно
-    # вариант 2: скачать с gu-st.ru (russian_trusted_root_pem.crt и
-    # russian_trusted_sub_ca_pem.crt)
-    python - <<'EOF'
-    # проверка формата: PEM начинается с -----BEGIN, DER -- с байта 0x30
-    import ssl
-    for p in ("~/certs/ru_root.pem", "~/certs/ru_sub.pem"):
+```bash
+mkdir -p ~/certs
+# вариант 1: сертификаты уже есть в другом проекте (KMVP и т.п.) --
+# скопировать их в ~/certs, скачивание не нужно
+# вариант 2: скачать с gu-st.ru (russian_trusted_root_pem.crt и
+# russian_trusted_sub_ca_pem.crt)
+python - <<'EOF'
+# проверка формата: PEM начинается с -----BEGIN, DER -- с байта 0x30
+import ssl
+for p in ("~/certs/ru_root.pem", "~/certs/ru_sub.pem"):
+```
 ...
-    EOF
-    cat ~/certs/ru_root.pem ~/certs/ru_sub.pem >> $PREFIX/etc/tls/cert.pem
+```bash
+EOF
+cat ~/certs/ru_root.pem ~/certs/ru_sub.pem >> $PREFIX/etc/tls/cert.pem
+```
 
 Грабли TLS, встреченные на практике:
 
@@ -249,7 +257,7 @@ requests и любые Python-приложения, поэтому после п
   записывает обратно. Главный урок санации: если скрипт проверяет,
   но не пишет на диск ("if added:" вместо безусловной записи), --
   санация ничего не чинит. Проверка и запись -- разные действия;
-- файл $PREFIX/etc/tls/cert.pem перезаписывается при обновлении
+- файл `$PREFIX/etc/tls/cert.pem` перезаписывается при обновлении
   пакета ca-certificates: если после pkg upgrade curl снова падает
   с error 60, повторите последний cat.
 
@@ -261,12 +269,14 @@ requests и любые Python-приложения, поэтому после п
 
 Блок сообщения лежит на верхнем уровне апдейта, без ключа payload:
 
-    {"message": {"recipient": {"chat_id": ...},
+```bash
+{"message": {"recipient": {"chat_id": ...},
 "body": {"text": "..."},
 "sender": {"user_id": ...}},
-     "update_type": "message_created"}
+ "update_type": "message_created"}
+```
 
-Курсор платформы -- поле marker в ответе /updates, а не update_id
+Курсор платформы -- поле marker в ответе /updates, а не `update_id`
 внутри апдейта: его и передаём параметром marker на следующем запросе.
 Апдейты не копятся навечно: если бота в момент события не было онлайн,
 событие нужно успеть забрать маркером позже -- либо оно теряется.

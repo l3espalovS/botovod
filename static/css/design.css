@@ -1,0 +1,147 @@
+/* NOVA-COURSE v2: шапка как на сайте, логотип, тема только тёмная */
+:root{ --bg:#050510; --text:#E8F6FF; --muted:#8FA3B8;
+       --cyan:#00E5FF; --cyan2:#22D3EE; --violet:#8B5CF6;
+       --glass:rgba(10,18,34,.62); --line:rgba(0,229,255,.22); }
+
+html{ scroll-behavior:smooth; background:#050510 }
+body{ background:transparent; color:var(--text) }
+body.light{ --bg:#050510; --glass:rgba(10,18,34,.62); --line:rgba(0,229,255,.22) }
+body.light #starfield{ display:block }
+body.light h1, body.light h2{ -webkit-text-fill-color:transparent }
+body.light .cb{ background:rgba(3,8,20,.72) }
+#starfield{ position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.9 }
+
+/* ---------- шапка в стиле сайта ---------- */
+.c-head{ position:sticky; top:0; z-index:6; display:flex; align-items:center;
+  gap:14px; padding:10px 18px; background:rgba(5,7,18,.78);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line) }
+.c-logo{ display:flex; align-items:center; gap:9px; text-decoration:none;
+  font-weight:800; font-size:1.06rem; letter-spacing:.02em; color:var(--text) }
+.c-logo .ltxt em{ font-style:normal; color:var(--cyan2) }
+.lgo{ display:block; width:24px; height:24px }
+.hero-lg{ width:60px; height:60px; margin:4px 0 6px }
+
+.c-title{ flex:1; min-width:0; overflow:hidden; white-space:nowrap;
+  text-overflow:ellipsis; font-weight:700; color:var(--text);
+  text-align:center; font-size:.98rem }
+
+.c-btn{ display:inline-flex; align-items:center; gap:8px; padding:8px 20px;
+  border-radius:99px; background:linear-gradient(92deg,#00E5FF,#22D3EE);
+  color:#03121c; font-weight:700; font-size:.9rem; text-decoration:none;
+  white-space:nowrap; position:relative; overflow:hidden;
+  transition:box-shadow .25s ease, transform .15s ease }
+.c-btn:hover{ box-shadow:0 0 26px rgba(0,229,255,.55); transform:translateY(-1px) }
+.c-btn:active{ transform:translateY(1px) }
+.c-btn::after{ content:""; position:absolute; top:0; left:-70%; width:40%;
+  height:100%; transform:skewX(-20deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);
+  animation:nv-shine 3.2s ease-in-out infinite }
+@keyframes nv-shine{ 0%,60%{ left:-70% } 100%{ left:130% } }
+.hico{ width:17px; height:17px; stroke:#03121c; stroke-width:2;
+  fill:none; stroke-linecap:round; stroke-linejoin:round;
+  transition:transform .3s ease, filter .3s ease }
+.c-btn:hover .hico{ transform:translateY(-2px);
+  filter:drop-shadow(0 0 5px rgba(3,18,28,.7)) }
+
+main{ max-width:860px; margin:0 auto; padding:28px 18px 60px }
+
+h1,h2{ background:linear-gradient(92deg,#7DF9FF 0%,#00E5FF 35%,#8B5CF6 78%);
+       -webkit-background-clip:text; background-clip:text;
+       -webkit-text-fill-color:transparent }
+h1{ font-size:clamp(26px,5vw,40px); line-height:1.2; margin:8px 0 10px }
+h2{ margin:28px 0 12px }
+h3{ color:var(--text) }
+p,li{ line-height:1.65 }
+.dim{ color:var(--muted) }
+a{ color:var(--cyan2) }
+
+.kicker{ color:var(--cyan2); letter-spacing:.14em; text-transform:uppercase;
+         font-size:.78rem; margin:6px 0 10px }
+.hero-sub{ color:var(--muted); min-height:1.4em; font-size:1.02rem; margin:0 0 14px }
+.caret{ display:inline-block; width:.6em; height:1.05em; background:var(--cyan);
+        margin-left:2px; vertical-align:text-bottom;
+        animation:nv-blink 1s steps(1) infinite }
+@keyframes nv-blink{ 50%{opacity:0} }
+
+.intro{ margin:18px 0; padding:20px; border-radius:14px;
+        border:1px solid var(--line); background:var(--glass);
+        backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px) }
+.intro h2{ margin-top:0 }
+
+.mlist{ display:grid; gap:12px; margin-top:18px }
+.card{ display:flex; justify-content:space-between; align-items:center; gap:12px;
+       padding:16px 18px; border-radius:14px; border:1px solid var(--line);
+       background:var(--glass); backdrop-filter:blur(10px);
+       -webkit-backdrop-filter:blur(10px);
+       text-decoration:none; color:var(--text);
+       transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease }
+.card:hover{ transform:translateY(-2px); border-color:rgba(0,229,255,.55);
+             box-shadow:0 0 22px rgba(0,229,255,.18) }
+.card .st{ color:var(--muted); font-size:.9rem }
+
+.ic{ background:rgba(0,229,255,.1); border:1px solid var(--line);
+     padding:1px 6px; border-radius:6px; color:#9beaff; font-size:.92em }
+.cb{ position:relative; margin:16px 0; border:1px solid var(--line);
+     background:rgba(3,8,20,.72); border-radius:12px; overflow:hidden }
+.cb pre{ margin:0; padding:14px 14px 14px 16px; overflow-x:auto }
+.cb code{ color:#9beaff; font-size:.88rem; line-height:1.5 }
+.cp{ position:absolute; top:8px; right:8px; background:transparent;
+     color:var(--cyan2); border:1px solid var(--line); border-radius:8px;
+     padding:4px 10px; cursor:pointer; font-size:.78rem }
+.cp:hover{ border-color:var(--cyan); color:var(--cyan) }
+
+table{ width:100%; border-collapse:collapse; margin:16px 0; font-size:.92rem;
+       border:1px solid var(--line); border-radius:12px; overflow:hidden }
+th{ background:rgba(0,229,255,.08); color:var(--cyan2); text-align:left }
+th,td{ padding:9px 12px; border-bottom:1px solid var(--line) }
+tr:last-child td{ border-bottom:none }
+
+blockquote{ margin:16px 0; padding:10px 16px; border-left:3px solid var(--cyan);
+            background:var(--glass); border-radius:0 12px 12px 0; color:var(--muted) }
+img.li{ max-width:100%; border-radius:12px; border:1px solid var(--line) }
+
+.donebox{ margin:30px 0 }
+.db{ background:linear-gradient(135deg,rgba(0,229,255,.16),rgba(139,92,246,.16));
+     color:var(--cyan); border:1px solid rgba(0,229,255,.45); border-radius:12px;
+     padding:12px 22px; font-size:1rem; cursor:pointer;
+     transition:box-shadow .25s ease }
+.db:hover{ box-shadow:0 0 24px rgba(0,229,255,.35) }
+
+.lnav{ display:flex; align-items:center; justify-content:space-between; gap:12px;
+       margin:26px 0 8px; padding:12px; border:1px solid var(--line);
+       border-radius:14px; background:var(--glass) }
+.lcnt{ color:var(--muted); font-size:.9rem }
+.ln{ color:var(--cyan2); text-decoration:none; padding:8px 14px;
+     border:1px solid var(--line); border-radius:10px }
+.ln:hover{ border-color:var(--cyan) }
+.ln.dis{ color:var(--muted); border-style:dashed; cursor:default }
+
+.pb{ height:8px; border-radius:99px; overflow:hidden; margin:10px 0 4px;
+     background:rgba(255,255,255,.07); border:1px solid var(--line) }
+.pbf{ height:100%; width:0; background:linear-gradient(90deg,#00E5FF,#8B5CF6);
+      transition:width .8s cubic-bezier(.22,1,.36,1) }
+
+.rv{ opacity:0; transform:translateY(16px);
+     transition:opacity .6s ease, transform .6s ease }
+.rv.in{ opacity:1; transform:none }
+
+.foot{ max-width:860px; margin:0 auto; padding:18px; text-align:center;
+       color:var(--muted); font-size:.85rem; border-top:1px solid var(--line) }
+
+@media (max-width: 640px){
+  .c-title{ display:none }
+  .c-btn{ padding:7px 14px; font-size:.84rem }
+  .c-btn .cbtn-tx{ display:none }
+}
+@media (prefers-reduced-motion: reduce){
+  *{ animation:none !important; transition:none !important }
+}
+
+/* fix4: логотип и заголовок hero на одной строке */
+.hero-row{ display:flex; align-items:center; gap:16px; flex-wrap:wrap }
+.hero-row .hero-lg{ margin:0 0 6px; flex:0 0 auto }
+@media (max-width: 560px){
+  .hero-row{ align-items:flex-start }
+  .hero-row .hero-lg{ width:44px; height:44px }
+}
