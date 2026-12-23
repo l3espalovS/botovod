@@ -1,7 +1,7 @@
 МАНИФЕСТ ЦЕЛОСТНОСТИ КУРСА
 Курс: Ботовод: создаём ботов с помощью ИИ без навыков программирования
 Автор: Беспалов Сергей Сергеевич (l3espalov)
-Дата расчёта: 24.12.2026 06:24
+Дата расчёта: 24.12.2026 06:34
 Алгоритм: SHA-256
 
 -------------------------------------------------------------------------------
@@ -19,6 +19,7 @@ f0ae589f36774f29ef3648f7984b08d42fcce6f1ffeeb6236d773daeb2744ea6  certs/ru_sub.p
 7debe5d28604a3346a3d09fedbaa55c84a5227a68fb2c006fd6aa24e9e755af6  course_push.sh
 e90431623b56f34e97670c55069b1c7ee2b67900eb23b022634befb6bf30cd85  courseweb.py
 675ea42aaa7428f2573ee8766f79001f4ffaf1f01e4be75b68d717891a2b38af  dump_code.sh
+b38c9fc11fe8cea21e8843051af6918a3c654b9279d25e0056c3a80f29e2b954  install.pdf
 920d15f42504b0a5b394380fcb8b97801fd6becf6055577d06f30961c6653fa2  install.sh
 50e53d89306fbcb71b1965e0e444234c2ecacee16d2383b68af09f4e419aabc7  install_win.bat
 85d57962d07e0f33db5f52cd39e02d3dc9d9fdd805ab71a6f1592a37c1db56cc  lessons/00_intro.md
@@ -43,9 +44,7 @@ ea0e8f7cc299b0edb0796fa2cdd9c4dfd142da4b1cb1d176d2c8a4ce0eb61145  snapshot.sh
 b51e6c583c5d60004f04e7edd167c74ff726306aa1c9b3d5a985154f4562ea5d  static/app.js
 b8140b24c489123fdc7004f4a0af40fae4aa61283228eb5e00b17b9482e25e07  static/css/design.css
 9a90458831d6a86b71f7afb186992788c1b421b55360919c8025f1f8adbf38a0  static/js/main.js
-7bf9ed4e9531607e4e2eb4433df1ed9eee2b07fd2f67fcb24aa437fe059d40e0  static/js/main.js.bak
 4494c5782ebea56adf1ffa183713f2cbf905e59e1147ca3be99a2474bbdb1d1f  static/js/starfield.js
-f85505587b2d5b5c6535b2d9c583625d33b4b71ef8211c5695f98eee6f530cfc  static/js/starfield.js.bak
 f88d659ff4688cd9d76518b91d0cc08c29d3518ebd17121b099e3d880ccf9956  static/mock_chat.png
 de71a663faa7a64ce579429b3885c7a0b25fce8dba59885f0a9d687cde65f515  static/mock_final.png
 abe5ae25f49c7091691730eddda7c9cd4279fae5601a36062e7ac64261cfd232  static/mock_quiz.png
@@ -55,7 +54,6 @@ e177574f9e49e80f1f08d86744249d2a4ad01c33c8a5a5198dd96f494e4064b8  static/style.c
 b78e61845f5d1ead6e08ee2441c45be4820e50a8d3ec4aab969262547e7632b5  stop_win.bat
 a6d72985f4bf82550d1d5a4fb3e037d760285ded54ae0462a9702439fde5317d  tunnel.sh
 979ec79417a44d55dd71ae4bec8b8644da86a65806299a63d30d67bb561c9e4f  untunnel.sh
-b38c9fc11fe8cea21e8843051af6918a3c654b9279d25e0056c3a80f29e2b954  Паспорт курса + инструкция по запуску.pdf
 
 Проверка: sha256sum -c MANIFEST_CHECK.txt
 В проверке не участвуют манифесты, служебные патч-скрипты, дампы бота,
